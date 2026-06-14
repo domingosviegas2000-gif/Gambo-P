@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizar Prompt | FirePrompt</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tabs { display: flex; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.5rem; }
+        .tab-btn { background: transparent; border: none; color: var(--text-sec); padding: 0.7rem 1rem; cursor: pointer; font-weight: 600; font-family: 'Inter', sans-serif; }
+        .tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+        .tab-content { display: none; background: var(--bg-sec); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+        .tab-content.active { display: block; }
+        .prompt-preview-box { background: #0b0b0b; padding: 1.5rem; border-radius: 8px; border: 1px dashed var(--primary); font-family: monospace; color: #ff7f24; position: relative; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">🔥 FIREPROMPT</div>
+        <div style="display: flex; gap: 1rem;"><a href="login-cliente.html" class="btn-secondary" style="padding: 0.5rem 1rem;">Voltar ao Feed</a></div>
+    </header>
+
+    <main class="content-padding fade-in" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 350px; gap: 2rem;">
+        <div>
+            <div style="background: #1e222d; height: 400px; border-radius: 18px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; color: var(--text-sec);">
+                [Preview de Alta Resolução / Galeria Artística]
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('conteudo')">🔥 Conteúdo do Prompt</button>
+                <button class="tab-btn" onclick="switchTab('instrucoes')">📚 Como Utilizar</button>
+                <button class="tab-btn" onclick="switchTab('comentarios')">⭐ Avaliações</button>
+            </div>
+
+            <div id="conteudo" class="tab-content active">
+                <h3>Estrutura Genérica do Prompt</h3>
+                <p style="color: var(--text-sec); margin-bottom: 1rem;">Copia o código abaixo e substitui os termos entre parênteses para obteres o teu resultado ideal.</p>
+                <div class="prompt-preview-box">
+                    <span id="prompt-text">/imagine prompt: Cyberpunk realistic portrait of [person/character], cinematic lighting, orange and red fire neon lights, hyper-detailed skin texture, 8k resolution, shot on 35mm lens --ar 16:9 --v 6.0</span>
+                    <button class="btn-primary" onclick="copyPromptText()" style="position: absolute; right: 10px; top: 10px; padding: 0.4rem 0.8rem; font-size: 0.8rem;">Copiar</button>
+                </div>
+            </div>
+
+            <div id="instrucoes" class="tab-content">
+                <h3>Instruções de Uso</h3>
+                <p style="color: var(--text-sec); margin-top: 0.5rem;">1. Abre a ferramenta de IA correspondente (Midjourney, ChatGPT, etc.).<br>2. Copia o prompt acima usando o botão de cópia rápida.<br>3. Ajusta as variáveis indicadas dentro dos parênteses para personalizar o resultado.<br>4. Executa e aproveita a alta performance da engenharia de prompts.</p>
+            </div>
+
+            <div id="comentarios" class="tab-content">
+                <h3>Comentários da Comunidade</h3>
+                <div style="margin-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <p style="font-weight: bold; font-size: 0.95rem;">⭐ 5.0 - TraderPro_Gambo</p>
+                    <p style="color: var(--text-sec); font-size: 0.9rem;">Resultado incrível! Usei para criar os assets visuais do meu novo projeto e a iluminação ficou impecável.</p>
+                </div>
+            </div>
+        </div>
+
+        <aside style="background: var(--bg-sec); padding: 2rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.05); height: fit-content;">
+            <span class="badge hot" style="margin-bottom: 0.5rem; display: inline-block;">HOT 🔥</span>
+            <h1 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Retrato Fotográfico Realista Fogo</h1>
+            <p style="color: var(--text-sec); font-size: 0.9rem; margin-bottom: 1.5rem;">Por <strong style="color: #fff;">@Gambo_Design</strong></p>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem 0; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span style="color: var(--text-sec);">Categoria:</span><span>Fotografia</span></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span style="color: var(--text-sec);">Compatibilidade:</span><span style="color: var(--primary);">Midjourney</span></div>
+                <div style="display: flex; justify-content: space-between;"><span style="color: var(--text-sec);">Avaliação:</span><span style="color: #FFD700;">⭐ 4.9 (12 votos)</span></div>
+            </div>
+
+            <div style="font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 1.5rem; text-align: center;">Kz 4.500,00</div>
+            
+            <a href="checkout.html" class="btn-primary" style="display: block; text-align: center; margin-bottom: 0.8rem; padding: 1rem;">Adquirir Prompt 🛒</a>
+            <button class="btn-secondary" style="width: 100%; padding: 1rem;">Adicionar aos Favoritos ❤️</button>
+        </aside>
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+        function copyPromptText() {
+            const text = document.getElementById('prompt-text').innerText;
+            navigator.clipboard.writeText(text);
+            alert('Prompt copiado para a área de transferência! 🔥');
+        }
+    </script>
+</body>
+</html>

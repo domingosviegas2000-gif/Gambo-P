@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | FirePrompt</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .method-card { background: var(--bg-card); border: 2px solid transparent; border-radius: 12px; padding: 1rem; display: flex; align-items: center; gap: 1rem; cursor: pointer; margin-bottom: 1rem; }
+        .method-card input { display: none; }
+        .method-card.selected { border-color: var(--primary); background: rgba(255,107,0,0.05); }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">🔥 FIREPROMPT | CHECKOUT</div>
+    </header>
+
+    <main class="content-padding fade-in" style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 400px; gap: 2rem;">
+        <div>
+            <h2 style="margin-bottom: 1.5rem;">Escolha o Método de Pagamento</h2>
+            
+            <div class="method-card selected" onclick="selectMethod(this)">
+                <span style="font-size: 1.5rem;">📱</span>
+                <div>
+                    <strong style="display: block;">Multicaixa Express</strong>
+                    <span style="font-size: 0.85rem; color: var(--text-sec);">Pagamento imediato via número de telemóvel</span>
+                </div>
+            </div>
+
+            <div class="method-card" onclick="selectMethod(this)">
+                <span style="font-size: 1.5rem;">💵</span>
+                <div>
+                    <strong style="display: block;">Unitel Money</strong>
+                    <span style="font-size: 0.85rem; color: var(--text-sec);">Usa a tua carteira digital móvel</span>
+                </div>
+            </div>
+
+            <div class="method-card" onclick="selectMethod(this)">
+                <span style="font-size: 1.5rem;">💳</span>
+                <div>
+                    <strong style="display: block;">Cartão de Crédito / Visa</strong>
+                    <span style="font-size: 0.85rem; color: var(--text-sec);">Pagamentos internacionais e locais</span>
+                </div>
+            </div>
+
+            <div id="express-field" style="margin-top: 1.5rem; background: var(--bg-sec); padding: 1.5rem; border-radius: 12px;">
+                <div class="form-field" style="margin-bottom: 0;">
+                    <label>Número de Telemóvel associado ao Express</label>
+                    <input type="tel" placeholder="9XXXXXXXX" style="max-width: 300px;">
+                </div>
+            </div>
+        </div>
+
+        <aside style="background: var(--bg-sec); padding: 2rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.05); height: fit-content;">
+            <h3 style="margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.05);">Resumo do Pedido</h3>
+            
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.95rem;">
+                <span style="color: var(--text-sec);">1x Prompt Realismo Fogo</span>
+                <span>Kz 4.500,00</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 0.95rem;">
+                <span style="color: var(--text-sec);">Imposto / Taxas:</span>
+                <span>Kz 0,00</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: bold; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem; margin-bottom: 2rem;">
+                <span>Total:</span>
+                <span style="color: var(--primary);">Kz 4.500,00</span>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;" onclick="processPayment()">Finalizar Compra 🚀</button>
+        </aside>
+    </main>
+
+    <script>
+        function selectMethod(element) {
+            document.querySelectorAll('.method-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            const text = element.querySelector('strong').innerText;
+            const expressField = document.getElementById('express-field');
+            if(text === 'Multicaixa Express' || text === 'Unitel Money') {
+                expressField.style.display = 'block';
+            } else {
+                expressField.style.display = 'none';
+            }
+        }
+        function processPayment() {
+            alert('A processar o teu pagamento... Confirma a notificação no teu telemóvel! 🔥');
+            window.location.href = 'login-cliente.html';
+        }
+    </script>
+</body>
+</html>

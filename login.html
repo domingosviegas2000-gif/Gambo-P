@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | FirePrompt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-box fade-in">
+        <h2 style="margin-bottom: 0.5rem; text-align: center; font-size: 2rem;">Aceder à Plataforma</h2>
+        <p style="color: var(--text-sec); text-align: center; margin-bottom: 2.5rem; font-size: 0.95rem;">Insere as tuas credenciais para entrar no ecossistema.</p>
+        
+        <form id="form-login">
+            <div class="form-field">
+                <label>E-mail</label>
+                <input type="email" placeholder="teu@email.com" required>
+            </div>
+            <div class="form-field">
+                <label>Palavra-passe</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            
+            <div style="text-align: right; margin-bottom: 1.5rem;">
+                <a href="recuperar-senha.html" style="color: var(--text-sec); font-size: 0.85rem;">Esqueste-te da palavra-passe?</a>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem;">Entrar na Conta 🔥</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 2rem; font-size: 0.9rem; color: var(--text-sec);">
+            Ainda não tens conta? <a href="cadastro.html" style="color: var(--primary); font-weight: bold;">Criar Conta</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('form-login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulação de login - Redireciona para a área do cliente
+            window.location.href = 'login-cliente.html';
+        });
+    </script>
+</body>
+</html>
