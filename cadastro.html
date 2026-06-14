@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registo | FirePrompt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-box fade-in">
+        <h2 style="margin-bottom: 0.5rem; text-align: center; font-size: 2rem;">Criar Conta</h2>
+        <p style="color: var(--text-sec); text-align: center; margin-bottom: 2.5rem; font-size: 0.95rem;">Explora conteúdos premium criados para o futuro.</p>
+        <form id="form-cadastro">
+            <div class="form-field"><label>Nome Completo</label><input type="text" placeholder="Como te queres chamar?" required></div>
+            <div class="form-field"><label>E-mail</label><input type="email" placeholder="teu@email.com" required></div>
+            <div class="form-field"><label>Quero ser:</label><select><option value="utilizador">Consumidor (Explorar e Copiar)</option><option value="criador">Criador 🚀 (Vender e Partilhar)</option></select></div>
+            <div class="form-field"><label>Palavra-passe</label><input type="password" placeholder="••••••••" required></div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; padding: 1rem;">Criar Minha Conta 🔥</button>
+        </form>
+        <p style="text-align: center; margin-top: 2rem; font-size: 0.9rem; color: var(--text-sec);">Já pertences à elite? <a href="login.html" style="color: var(--primary); font-weight: bold;">Fazer Login</a></p>
+    </div>
+    <script>document.getElementById('form-cadastro').addEventListener('submit', function(e) { e.preventDefault(); window.location.href = 'login-cliente.html'; });</script>
+</body>
+</html>
